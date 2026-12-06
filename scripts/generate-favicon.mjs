@@ -23,7 +23,12 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
 </svg>`;
 
 fs.writeFileSync(path.join(publicDir, 'favicon.svg'), svg);
-fs.copyFileSync(logoPath, path.join(publicDir, 'favicon.png'));
-fs.copyFileSync(logoPath, path.join(publicDir, 'apple-touch-icon.png'));
+
+// The PNG icons are what mail apps show next to mail from @hesamsamani.me, so they use the
+// coloured logo (Sea Whisper #0FA8B2, same shape and transparency as logo.png). logo.png stays
+// white because the site uses it as a CSS mask.
+const iconPath = path.join(publicDir, 'images', 'logo-sea-whisper.png');
+fs.copyFileSync(iconPath, path.join(publicDir, 'favicon.png'));
+fs.copyFileSync(iconPath, path.join(publicDir, 'apple-touch-icon.png'));
 
 console.log('Generated favicon.svg, favicon.png, apple-touch-icon.png');
