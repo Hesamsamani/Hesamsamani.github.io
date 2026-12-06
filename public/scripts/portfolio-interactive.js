@@ -1,5 +1,8 @@
 (function () {
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  // Reduced motion turns off only the moving effects below (canvases, custom cursor,
+  // magnetic buttons). The music player must keep working: it used to sit behind an
+  // early return here, so visitors with reduced motion got no sound at all.
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const prefersHover = window.matchMedia('(hover: hover)').matches;
   const isMobile = window.innerWidth <= 768;
@@ -64,7 +67,7 @@
 
   /* ── Ambient architecture canvas ── */
   const ambientCanvas = document.getElementById('ambient-canvas');
-  if (ambientCanvas) {
+  if (ambientCanvas && !reduceMotion) {
     const ctx = ambientCanvas.getContext('2d');
     let mouse = { x: -9999, y: -9999 };
     const nodes = [];
@@ -231,7 +234,7 @@
   const heroCanvas = document.getElementById('hero-particle-canvas');
   const heroSection = document.querySelector('[data-hero-section]');
 
-  if (heroCanvas && heroSection) {
+  if (heroCanvas && heroSection && !reduceMotion) {
     const ctx = heroCanvas.getContext('2d');
     const nodes = [];
     const COUNT = isMobile ? 38 : 82;
@@ -416,7 +419,7 @@
   let mouseY = 0;
   let inHero = false;
 
-  if (heroCursor && heroCursorDot && prefersHover) {
+  if (heroCursor && heroCursorDot && prefersHover && !reduceMotion) {
     document.body.classList.add('custom-cursor-active');
     document.addEventListener('mousemove', (e) => {
       mouseX = e.clientX;
@@ -615,7 +618,7 @@
 
   /* ── Magnetic buttons ── */
   document.querySelectorAll('[data-magnetic]').forEach((el) => {
-    if (!prefersHover) return;
+    if (!prefersHover || reduceMotion) return;
     el.addEventListener('mousemove', (e) => {
       const rect = el.getBoundingClientRect();
       const x = e.clientX - rect.left - rect.width / 2;
