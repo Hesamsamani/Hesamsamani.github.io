@@ -1,10 +1,11 @@
 ---
 import { profile } from '../data/profile';
+const project = profile.currentProject;
 ---
 
 <div
   id="site-intro"
-  class="site-intro fixed inset-0 z-[200] flex items-center justify-center bg-arch-950"
+  class="site-intro fixed inset-0 z-[200] flex overflow-y-auto bg-arch-950"
   role="dialog"
   aria-modal="true"
   aria-labelledby="intro-title"
@@ -15,7 +16,7 @@ import { profile } from '../data/profile';
     <div class="h-full w-full bg-[radial-gradient(ellipse_at_center,rgba(33,129,189,0.15),transparent_70%)]"></div>
   </div>
 
-  <div class="relative mx-auto w-full max-w-lg px-8 text-center">
+  <div class="intro-stack relative m-auto w-full max-w-lg px-8 py-10 text-center">
     <span class="site-logo site-logo--cyan site-logo--intro mx-auto block" role="img" aria-label="Hesam Samani logo"></span>
 
     <div class="intro-profile mx-auto mt-6 h-52 w-52 sm:h-56 sm:w-56 md:h-64 md:w-64">
@@ -62,6 +63,45 @@ import { profile } from '../data/profile';
         <path stroke-linecap="square" d="M5 12h14M13 6l6 6-6 6" />
       </svg>
     </button>
+
+    {project && (
+      <a
+        href={project.href}
+        id="intro-project"
+        class="intro-project"
+        target="_blank"
+        rel="noopener"
+        aria-hidden="true"
+        tabindex="-1"
+      >
+        <span class="intro-project__drawing">
+          <img
+            src={project.image}
+            alt=""
+            width={project.imageWidth}
+            height={project.imageHeight}
+            loading="eager"
+            decoding="async"
+          />
+        </span>
+        <span class="intro-project__block">
+          <span class="intro-project__label">Current project</span>
+          <span class="intro-project__title">{project.title}</span>
+          <span class="intro-project__site">{project.site}</span>
+          <span class="intro-project__summary">{project.summary}</span>
+          <span class="intro-project__meta">
+            <span class="intro-project__context">{project.context}</span>
+            <span class="intro-project__open">
+              Open the atlas
+              <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="square" d="M8 16 16 8M9 8h7v7" />
+              </svg>
+              <span class="sr-only">(opens in a new tab)</span>
+            </span>
+          </span>
+        </span>
+      </a>
+    )}
   </div>
 </div>
 
@@ -70,6 +110,7 @@ import { profile } from '../data/profile';
   const enterBtn = document.getElementById('enter-site');
   const bar = document.getElementById('intro-progress-bar');
   const particleRoot = document.getElementById('intro-particles');
+  const projectTile = document.getElementById('intro-project');
 
   if (particleRoot) {
     const count = window.innerWidth <= 768 ? 28 : 55;
@@ -90,6 +131,12 @@ import { profile } from '../data/profile';
     enterBtn.classList.add('intro-enter-btn--visible');
     enterBtn.removeAttribute('aria-hidden');
     enterBtn.removeAttribute('tabindex');
+    // The project title block appears in the same moment as Continue.
+    if (projectTile) {
+      projectTile.classList.add('intro-project--visible');
+      projectTile.removeAttribute('aria-hidden');
+      projectTile.removeAttribute('tabindex');
+    }
     enterBtn.focus();
   };
 
@@ -125,6 +172,8 @@ import { profile } from '../data/profile';
   enterBtn?.addEventListener('click', dismissIntro);
 
   document.addEventListener('keydown', (event) => {
+    // Enter on a link (the project tile) opens the link; it must not also close the intro.
+    if (event.target instanceof Element && event.target.closest('a')) return;
     if (
       event.key === 'Enter' &&
       intro &&

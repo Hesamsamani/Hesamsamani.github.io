@@ -13,6 +13,17 @@ export const profile = {
   github: 'https://github.com/Hesamsamani',
   codesSite: 'https://hesamsamani.codes',
   greeting: "Hello, I'm",
+  // Shown as a title block on the loading screen (SiteIntro.astro).
+  currentProject: {
+    title: 'Material Atlas',
+    site: 'The Chocolate Factory, Schaerbeek',
+    summary: 'The Chocolate Factory in Schaerbeek, scanned with LiDAR and mapped by material.',
+    context: 'UHasselt, Design Studio 2026',
+    href: '/ds2026/',
+    image: '/images/ds2026-material-atlas.webp',
+    imageWidth: 640,
+    imageHeight: 442,
+  },
   stats: [
     { value: '4+', label: 'Years BIM Experience' },
     { value: '3', label: 'Autodesk ACP Certs' },
